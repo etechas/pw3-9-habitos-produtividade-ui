@@ -1,0 +1,64 @@
+:root {
+  --fundo: #f1f4f2;
+  --superficie: #ffffff;
+  --texto: #17231f;
+  --texto-suave: #55645e;
+  --borda: #d6dfdb;
+  --primaria: #401f6f;
+  --verde: #2e8b57;
+  --amarelo: #d99a1e;
+  --vermelho: #b3261e;
+  --azul: #1d5fa8;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+/* Barra superior */
+.topbar { background: var(--primaria); color: #fff; }
+.topbar-inner {
+  max-width: 1000px; margin: 0 auto; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.marca { color: #fff; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+/* Botões */
+.btn {
+  display: inline-block; padding: 7px 12px; margin: 2px 4px 2px 0;
+  border: 0; border-radius: 6px; cursor: pointer;
+  font: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; color: #fff;
+  background: var(--primaria);
+}
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:focus-visible { outline: 3px solid #9cc9ff; outline-offset: 2px; }
+.btn:disabled { background: #9aa6a1; cursor: not-allowed; }
+.btn-primario { background: var(--primaria); }
+.btn-regra { background: var(--verde); }
+.btn-editar { background: var(--azul); }
+.btn-perigo { background: var(--vermelho); }
+.btn-claro { background: #fff; color: var(--primaria); }
+
+/* Badges de status */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: .8rem; font-weight: 700; white-space: nowrap;
+}
+.badge-verde { background: #dff3e6; color: #17603a; }
+.badge-amarelo { background: #fdf0d2; color: #7a5200; }
+.badge-cinza { background: #e6eae8; color: #46534d; }
+
+/* Mensagens de retorno */
+.alerta {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 6px; margin: 0 0 16px; border: 1px solid transparent;
+}
+.alerta.sucesso { background: #e1f5e6; color: #14552f; border-color: #b7e1c4; }
+.alerta.erro { background: #fdecea; color: #8e1b14; border-color: #f3c0bb; }
+.alerta .fechar { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: inherit; }

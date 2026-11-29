@@ -1,0 +1,59 @@
+<section class="painel">
+  <h1>📝 {{ modoEdicao ? 'Editar hábito' : 'Novo hábito' }}</h1>
+
+  @if (erro()) {
+    <div class="alerta erro" role="alert"><span>❌ {{ erro() }}</span></div>
+  }
+
+  <form class="formulario" [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+    <!-- Campo 1: texto obrigatório -->
+    <div class="campo">
+      <label for="descricao">Descrição do hábito *</label>
+      <input id="descricao" type="text" formControlName="descricao" placeholder="Ex.: Ler 20 minutos por dia"
+             [class.invalido]="invalido('descricao')">
+      @if (invalido('descricao')) {
+        <div class="campo-erro">
+          @if (form.controls.descricao.errors?.['required']) { A descrição é obrigatória. }
+          @else if (form.controls.descricao.errors?.['minlength']) { A descrição deve ter ao menos 3 caracteres. }
+          @else if (form.controls.descricao.errors?.['maxlength']) { A descrição deve ter no máximo 255 caracteres. }
+        </div>
+      }
+    </div>
+
+    <!-- Campo 2: numérico -->
+    <div class="campo">
+      <label for="metaDias">Meta (dias consecutivos) *</label>
+      <input id="metaDias" type="number" formControlName="metaDias" min="1"
+             [class.invalido]="invalido('metaDias')">
+      @if (invalido('metaDias')) {
+        <div class="campo-erro">
+          @if (form.controls.metaDias.errors?.['required']) { A meta é obrigatória. }
+          @else if (form.controls.metaDias.errors?.['min']) { A meta deve ser de no mínimo 1 dia. }
+          @else if (form.controls.metaDias.errors?.['max']) { A meta deve ser de no máximo 3650 dias. }
+        </div>
+      }
+    </div>
+
+    <!-- Campo 3: select dropdown (atalho de opções de meta) -->
+    <div class="campo">
+      <label for="metaSugerida">Meta sugerida</label>
+      <select id="metaSugerida" formControlName="metaSugerida" (change)="aplicarMetaSugerida()">
+        <option value="">Personalizada</option>
+        @for (m of metasSugeridas; track m) {
+          <option [value]="m">{{ m }} dias</option>
+        }
+      </select>
+    </div>
+
+    @if (modoEdicao && original) {
+      <p class="dica">Dias consecutivos e conquista são controlados pelo check-in e não podem ser editados aqui.</p>
+    }
+
+    <div class="botoes">
+      <button type="submit" class="btn btn-primario" [disabled]="salvando()">
+        💾 {{ salvando() ? 'Salvando...' : 'Salvar registro' }}
+      </button>
+      <a class="btn btn-perigo" routerLink="/habitos">❌ Cancelar / Voltar</a>
+    </div>
+  </form>
+</section>
