@@ -107,3 +107,23 @@ Para considerar o módulo Angular **Aprovado**, o aluno deve implementar os segu
 
 ---
 
+
+## ▶️ Como executar este projeto (Hábitos e Produtividade)
+
+Pré-requisitos: Node.js 20+ e o backend Spring Boot rodando em `http://localhost:8080` (CORS liberado para `http://localhost:4200`).
+
+```bash
+npm install
+npm start        # abre em http://localhost:4200
+```
+
+Estrutura:
+
+```text
+src/app/
+├── models/habito.model.ts            # interface Habito (espelha a @Entity Java)
+├── services/habito.service.ts        # listar, buscarPorId, cadastrar, atualizar, excluir, executarRegra (check-in)
+└── components/
+    ├── listagem/                     # tabela, badges de status, ⚡ check-in, ✏️ editar, 🗑️ excluir
+    └── formulario/                   # ReactiveForms (FormBuilder), validações, inclusão e edição
+```

@@ -1,0 +1,62 @@
+<section class="painel">
+  <h1>Meus hábitos</h1>
+
+  <!-- Mensagens de retorno -->
+  @if (sucesso()) {
+    <div class="alerta sucesso" role="status">
+      <span>✅ Sucesso: {{ sucesso() }}</span>
+      <button type="button" class="fechar" (click)="fecharMensagens()" aria-label="Fechar mensagem">×</button>
+    </div>
+  }
+  @if (erro()) {
+    <div class="alerta erro" role="alert">
+      <span>❌ {{ erro() }}</span>
+      <button type="button" class="fechar" (click)="fecharMensagens()" aria-label="Fechar mensagem">×</button>
+    </div>
+  }
+
+  <!-- Tabela principal de registros -->
+  <div class="tabela-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Descrição</th>
+          <th>Progresso</th>
+          <th>Meta</th>
+          <th>Status</th>
+          <th class="col-acoes">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (h of habitos(); track h.id) {
+          <tr>
+            <td class="num">{{ h.id }}</td>
+            <td class="descricao">{{ h.descricao }}</td>
+            <td class="progresso">
+              <div class="barra" role="progressbar" [attr.aria-valuenow]="progresso(h)" aria-valuemin="0" aria-valuemax="100">
+                <div class="barra-preench" [class.completa]="h.conquistaAlcancada" [style.width.%]="progresso(h)"></div>
+              </div>
+              <small>{{ h.diasConsecutivos }} dia(s) seguidos</small>
+            </td>
+            <td class="num">{{ h.metaDias }} dias</td>
+            <td><span [class]="badgeClasse(h)">{{ badgeIcone(h) }} {{ status(h) }}</span></td>
+            <td class="col-acoes">
+              <button type="button" class="btn btn-regra" (click)="fazerCheckin(h)" [disabled]="processandoId() === h.id">
+                ⚡ Check-in
+              </button>
+              <a class="btn btn-editar" [routerLink]="['/habitos', h.id, 'editar']">✏️ Editar</a>
+              <button type="button" class="btn btn-perigo" (click)="excluir(h)">🗑️ Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vazio">
+              @if (carregando()) { Carregando hábitos... } @else { Nenhum hábito cadastrado ainda. }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
